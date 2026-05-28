@@ -1,0 +1,21 @@
+---
+- name: Restart nginx service
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+      become: yes
+      ignore_errors: yes
+    
+    - name: Check nginx status
+      shell: systemctl status nginx
+      register: nginx_status
+      become: yes
+      ignore_errors: yes
+    
+    - name: Display nginx status
+      debug:
+        msg: "{{ nginx_status.stdout }}"

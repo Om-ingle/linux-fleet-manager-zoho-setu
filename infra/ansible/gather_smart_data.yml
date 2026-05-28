@@ -1,0 +1,30 @@
+---
+- name: Gather SMART data from disks
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Install smartmontools
+      apt:
+        name: smartmontools
+        state: present
+      become: yes
+      ignore_errors: yes
+    
+    - name: Get list of disks
+      shell: lsblk -d -n -o NAME | grep -E '^(sd|nvme)' | head -5
+      register: disks
+      become: yes
+      ignore_errors: yes
+    
+    - name: Gather SMART data for each disk
+      shell: smartctl -a /dev/{{ item }} 2>/dev/null || echo "SMART not available for /dev/{{ item }}"
+      loop: "{{ disks.stdout_lines }}"
+      register: smart_data
+      become: yes
+      ignore_errors: yes
+    
+    - name: Display SMART data
+      debug:
+        msg: "{{ item.stdout }}"
+      loop: "{{ smart_data.results }}"
+      when: item.stdout is defined

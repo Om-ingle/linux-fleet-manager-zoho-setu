@@ -1,0 +1,69 @@
+{
+  "uid": "linux-fleet-overview",
+  "title": "Linux Fleet Metrics",
+  "tags": ["linux-fleet-manager"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "editable": true,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "Fleet Metrics",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 8},
+      "options": {
+        "mode": "markdown",
+        "content": "# Linux Fleet Metrics\n\nThis dashboard is provisioned from the repo and embedded in the Metrics tab. Use the button above to open Grafana directly."
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Prometheus Targets Up",
+      "datasource": {"type": "prometheus", "uid": "ffmml0qqto7b4d"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(up)",
+          "instant": true,
+          "datasource": {"type": "prometheus", "uid": "ffmml0qqto7b4d"}
+        }
+      ],
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "green", "value": 1}
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
+    }
+  ]
+}

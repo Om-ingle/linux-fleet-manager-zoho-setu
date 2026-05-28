@@ -1,0 +1,282 @@
+body {
+	font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	margin: 0;
+	background:
+		radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), transparent 35%),
+		linear-gradient(180deg, #0f172a 0%, #111827 35%, #0b1220 100%);
+	color: #e5eefb;
+}
+
+.app {
+	min-height: 100vh;
+}
+
+.header {
+	padding: 1.5rem 2rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(15, 23, 42, 0.8);
+	backdrop-filter: blur(12px);
+}
+
+.header h1,
+.nodes h2,
+.modal h3,
+.modal h4 {
+	margin: 0;
+}
+
+.header h1 {
+	letter-spacing: -0.03em;
+}
+
+main {
+	padding: 2rem;
+}
+
+.nodes {
+	max-width: 1280px;
+	margin: 0 auto;
+}
+
+.nodes__header {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.nodes__header p {
+	margin: 0.35rem 0 0;
+	color: #98a2b3;
+}
+
+.table-card {
+	background: rgba(15, 23, 42, 0.8);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.nodes table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.nodes th,
+.nodes td {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	padding: 14px 16px;
+	text-align: left;
+}
+
+.nodes th {
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #94a3b8;
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.nodes tr:hover td {
+	background: rgba(255, 255, 255, 0.02);
+}
+
+button {
+	padding: 0.65rem 0.9rem;
+	cursor: pointer;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.05);
+	color: #e5eefb;
+	transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+button:hover {
+	transform: translateY(-1px);
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.28);
+}
+
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(2, 6, 23, 0.72);
+	display: grid;
+	place-items: center;
+	padding: 1.25rem;
+	z-index: 40;
+}
+
+.modal {
+	width: min(1100px, 100%);
+	max-height: min(90vh, 980px);
+	overflow: auto;
+	background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	padding: 1.5rem;
+	box-shadow: 0 30px 120px rgba(0, 0, 0, 0.5);
+}
+
+.modal__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: start;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.modal__header p,
+.status-pill,
+.section-title span,
+.detail-label {
+	color: #94a3b8;
+}
+
+.modal__close {
+	background: transparent;
+}
+
+.detail-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.detail-card,
+.runs-panel,
+.run-detail {
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	border-radius: 18px;
+	padding: 1rem;
+}
+
+.detail-card strong,
+.run-detail strong {
+	display: block;
+	margin-top: 0.35rem;
+}
+
+.link-row,
+.actions-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.link-row a {
+	color: #8bd3ff;
+	text-decoration: none;
+	background: rgba(59, 130, 246, 0.12);
+	border: 1px solid rgba(59, 130, 246, 0.2);
+	padding: 0.6rem 0.85rem;
+	border-radius: 999px;
+}
+
+.runs-panel,
+.run-detail {
+	margin-top: 1rem;
+}
+
+.section-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.8rem;
+}
+
+.runs-list {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.run-row {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	text-align: left;
+}
+
+.run-row span {
+	display: block;
+	color: #94a3b8;
+	margin-top: 0.2rem;
+}
+
+.status-pill {
+	padding: 0.35rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.status-pill--success {
+	color: #7ef29a;
+	background: rgba(34, 197, 94, 0.12);
+}
+
+.status-pill--failed {
+	color: #fb7185;
+	background: rgba(244, 63, 94, 0.12);
+}
+
+.status-pill--running,
+.status-pill--queued {
+	color: #fbbf24;
+	background: rgba(245, 158, 11, 0.12);
+}
+
+.run-detail__meta {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.run-detail__meta span {
+	display: block;
+	color: #94a3b8;
+	margin-bottom: 0.25rem;
+}
+
+.log-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+pre {
+	white-space: pre-wrap;
+	word-break: break-word;
+	background: rgba(2, 6, 23, 0.7);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+	padding: 1rem;
+	min-height: 150px;
+	margin: 0.5rem 0 0;
+	color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+	.detail-grid,
+	.run-detail__meta,
+	.log-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.modal {
+		padding: 1rem;
+	}
+
+	.nodes th,
+	.nodes td {
+		padding: 10px 12px;
+	}
+}

@@ -1,0 +1,25 @@
+---
+- name: Clear system logs
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Clear syslog
+      shell: |
+        > /var/log/syslog
+        > /var/log/auth.log
+      become: yes
+      ignore_errors: yes
+    
+    - name: Clear journal logs (last 1 day)
+      shell: journalctl --vacuum=time=1d
+      become: yes
+      ignore_errors: yes
+    
+    - name: Display disk usage after cleanup
+      shell: df -h /var/log
+      register: disk_usage
+      become: yes
+    
+    - name: Show disk usage
+      debug:
+        msg: "{{ disk_usage.stdout }}"
