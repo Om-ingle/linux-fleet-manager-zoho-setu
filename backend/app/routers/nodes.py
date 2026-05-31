@@ -49,8 +49,20 @@ class StatusUpdate(BaseModel):
 
 @router.get("/", response_model=List[FleetNodeOut])
 def list_nodes(db: Session = Depends(get_db)):
+    from datetime import datetime
+    from app.services.nodes_api import sync_node_last_seen
+    from app.services.metrics import is_node_up
+    
     nodes = db.query(Node).all()
-    return [node_to_fleet_out(n) for n in nodes]
+    result = []
+    for node in nodes:
+        # Update lastSeen if node is currently up
+        if is_node_up(node):
+            node.last_seen = datetime.utcnow()
+            db.add(node)
+        result.append(node_to_fleet_out(node))
+    db.commit()
+    return result
 
 
 @router.post("/", response_model=FleetNodeOut, status_code=201)
