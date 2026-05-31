@@ -70,3 +70,8 @@ logs/
 *.pyo
 *.pyd
 *.swp
+
+#md file
+CONTRIBUTING.md
+REORGANIZATION_COMPLETE.md
+REORGANIZATION_COMPLETE.md
